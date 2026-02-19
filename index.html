@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shadow Prime</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            color:#ddd;
+            padding:20px; /* mobile spacing */
+        }
+
+        .container{
+            width:90%;
+            max-width:800px; /* desktop max */
+            background: linear-gradient(145deg,#111,#1c1c1c);
+            border: 3px solid gold;
+            border-radius: 20px;
+            padding:50px;
+            box-shadow: 
+                0 0 20px gold,
+                0 0 40px rgba(192,192,192,0.4);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:35px;
+            font-size:30px;
+            letter-spacing:3px;
+            color:gold;
+            text-shadow:0 0 10px gold;
+        }
+
+        table{
+            width:100%;
+        }
+
+        td{
+            padding:14px 10px;
+            font-size:15px;
+            color:silver;
+        }
+
+        input, select, textarea{
+            width:100%;
+            padding:12px;
+            background:#111;
+            border:2px solid silver;
+            border-radius:10px;
+            color:white;
+            transition:0.4s;
+        }
+
+        input:focus, select:focus, textarea:focus{
+            outline:none;
+            border-color:gold;
+            box-shadow:0 0 10px gold;
+        }
+
+        textarea{
+            height:100px;
+            resize:none;
+        }
+
+        .radio-group,
+        .checkbox-group{
+            display:flex;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"]{
+            width:auto;
+            accent-color:gold;
+        }
+
+        .buttons{
+            text-align:center;
+            margin-top:30px;
+        }
+
+        button{
+            background: linear-gradient(45deg, gold, silver);
+            color:black;
+            font-weight:bold;
+            border:none;
+            padding:12px 30px;
+            margin:10px;
+            border-radius:25px;
+            cursor:pointer;
+            transition:0.3s;
+            box-shadow:0 0 10px gold;
+        }
+
+        button:hover{
+            transform:scale(1.1);
+            box-shadow:0 0 20px gold;
+        }
+
+        footer{
+            text-align:center;
+            margin-top:25px;
+            color:#aaa;
+            font-size:13px;
+        }
+
+        /* ✅ Mobile Responsive Fix */
+        @media (max-width: 768px){
+
+            .container{
+                padding:25px;
+            }
+
+            table, tr, td{
+                display:block;
+                width:100%;
+            }
+
+            tr{
+                margin-bottom:15px;
+            }
+
+            td{
+                padding:8px 0;
+            }
+
+            .radio-group,
+            .checkbox-group{
+                flex-direction:column;
+                gap:8px;
+            }
+
+            button{
+                width:100%;
+                margin:8px 0;
+            }
+
+            h2{
+                font-size:22px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2> REGISTRATION FORM</h2>
+
+    <form>
+    <table>
+
+        <tr>
+            <td>First Name</td>
+            <td><input type="text" placeholder="Enter First Name"></td>
+        </tr>
+
+        <tr>
+            <td>Last Name</td>
+            <td><input type="text" placeholder="Enter Last Name"></td>
+        </tr>
+
+        <tr>
+            <td>Email</td>
+            <td><input type="email" placeholder="Enter Email Address"></td>
+        </tr>
+
+        <tr>
+            <td>Password</td>
+            <td><input type="password"></td>
+        </tr>
+
+        <tr>
+            <td>Gender</td>
+            <td class="radio-group">
+                <label><input type="radio" name="gender"> Male</label>
+                <label><input type="radio" name="gender"> Female</label>
+                <label><input type="radio" name="gender"> Other</label>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Age</td>
+            <td><input type="number"></td>
+        </tr>
+
+        <tr>
+            <td>Preferences</td>
+            <td class="checkbox-group">
+                <label><input type="checkbox"> Acrylic Painting</label>
+                <label><input type="checkbox"> Oil Painting</label>
+                <label><input type="checkbox"> Water Color Painting</label>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Occupation</td>
+            <td>
+                <select>
+                    <option>Student</option>
+                    <option>Teacher</option>
+                    <option>Employee</option>
+                    <option>Other</option>
+                </select>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Bio</td>
+            <td>
+                <textarea placeholder="Share few lines about yourself..."></textarea>
+            </td>
+        </tr>
+
+    </table>
+
+    <div class="buttons">
+        <button type="reset">RESET</button>
+        <button type="submit">SUBMIT</button>
+    </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
