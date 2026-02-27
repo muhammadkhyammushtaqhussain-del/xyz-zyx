@@ -1,241 +1,214 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Shadow Prime</title>
+<title>My Forever ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-        }
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
 
-        body{
-            font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #000000, #1a1a1a);
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            min-height:100vh;
-            color:#ddd;
-            padding:20px; /* mobile spacing */
-        }
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  color:white;
+  overflow:hidden;
+  background:linear-gradient(-45deg,#ff4e50,#ff758c,#ff7eb3,#ff9a9e);
+  background-size:400% 400%;
+  animation:bgMove 10s ease infinite;
+}
 
-        .container{
-            width:90%;
-            max-width:800px; /* desktop max */
-            background: linear-gradient(145deg,#111,#1c1c1c);
-            border: 3px solid gold;
-            border-radius: 20px;
-            padding:50px;
-            box-shadow: 
-                0 0 20px gold,
-                0 0 40px rgba(192,192,192,0.4);
-        }
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
 
-        h2{
-            text-align:center;
-            margin-bottom:35px;
-            font-size:30px;
-            letter-spacing:3px;
-            color:gold;
-            text-shadow:0 0 10px gold;
-        }
+/* Glass Card */
+.card{
+  backdrop-filter:blur(15px);
+  background:rgba(255,255,255,0.15);
+  padding:40px;
+  border-radius:25px;
+  box-shadow:0 0 40px rgba(0,0,0,0.3);
+  width:90%;
+  max-width:450px;
+  animation:fadeIn 2s ease;
+}
 
-        table{
-            width:100%;
-        }
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.8);}
+  to{opacity:1; transform:scale(1);}
+}
 
-        td{
-            padding:14px 10px;
-            font-size:15px;
-            color:silver;
-        }
+h1{
+  font-size:28px;
+  margin-bottom:20px;
+}
 
-        input, select, textarea{
-            width:100%;
-            padding:12px;
-            background:#111;
-            border:2px solid silver;
-            border-radius:10px;
-            color:white;
-            transition:0.4s;
-        }
+.loveText{
+  font-size:40px;
+  font-weight:bold;
+  color:#fff;
+  text-shadow:0 0 10px #ff004c,
+              0 0 20px #ff004c,
+              0 0 40px #ff004c;
+  animation:glow 1.5s infinite alternate;
+}
 
-        input:focus, select:focus, textarea:focus{
-            outline:none;
-            border-color:gold;
-            box-shadow:0 0 10px gold;
-        }
+@keyframes glow{
+  from{text-shadow:0 0 10px #ff004c;}
+  to{text-shadow:0 0 30px #ff66a3;}
+}
 
-        textarea{
-            height:100px;
-            resize:none;
-        }
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  margin:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
 
-        .radio-group,
-        .checkbox-group{
-            display:flex;
-            gap:15px;
-            flex-wrap:wrap;
-        }
+.yes{
+  background:white;
+  color:#ff4e50;
+}
 
-        input[type="radio"],
-        input[type="checkbox"]{
-            width:auto;
-            accent-color:gold;
-        }
+.yes:hover{
+  transform:scale(1.1);
+}
 
-        .buttons{
-            text-align:center;
-            margin-top:30px;
-        }
+.no{
+  background:black;
+  color:white;
+  position:relative;
+}
 
-        button{
-            background: linear-gradient(45deg, gold, silver);
-            color:black;
-            font-weight:bold;
-            border:none;
-            padding:12px 30px;
-            margin:10px;
-            border-radius:25px;
-            cursor:pointer;
-            transition:0.3s;
-            box-shadow:0 0 10px gold;
-        }
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  bottom:-10px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+}
 
-        button:hover{
-            transform:scale(1.1);
-            box-shadow:0 0 20px gold;
-        }
+@keyframes floatUp{
+  0%{transform:translateY(0); opacity:1;}
+  100%{transform:translateY(-100vh); opacity:0;}
+}
 
-        footer{
-            text-align:center;
-            margin-top:25px;
-            color:#aaa;
-            font-size:13px;
-        }
+/* Ring Animation */
+.ring{
+  font-size:70px;
+  display:none;
+  animation:pop 1s ease forwards;
+}
 
-        /* ✅ Mobile Responsive Fix */
-        @media (max-width: 768px){
+@keyframes pop{
+  0%{transform:scale(0);}
+  80%{transform:scale(1.3);}
+  100%{transform:scale(1);}
+}
 
-            .container{
-                padding:25px;
-            }
-
-            table, tr, td{
-                display:block;
-                width:100%;
-            }
-
-            tr{
-                margin-bottom:15px;
-            }
-
-            td{
-                padding:8px 0;
-            }
-
-            .radio-group,
-            .checkbox-group{
-                flex-direction:column;
-                gap:8px;
-            }
-
-            button{
-                width:100%;
-                margin:8px 0;
-            }
-
-            h2{
-                font-size:22px;
-            }
-        }
-
-    </style>
+/* Love Letter Modal */
+.modal{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  color:black;
+  padding:25px;
+  border-radius:20px;
+  width:80%;
+  max-width:350px;
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="card">
+  <h1>Will You Marry Me? 💍</h1>
+  <div class="loveText">I LOVE YOU ❤️</div>
 
-    <h2> REGISTRATION FORM</h2>
+  <p style="margin:20px 0;">
+    You are my today, my tomorrow, and my forever.
+  </p>
 
-    <form>
-    <table>
+  <button class="yes" onclick="sayYes()">Yes 💖</button>
+  <button class="no" onmouseover="moveNo()">No 😜</button>
 
-        <tr>
-            <td>First Name</td>
-            <td><input type="text" placeholder="Enter First Name"></td>
-        </tr>
+  <div class="ring" id="ring">💍</div>
 
-        <tr>
-            <td>Last Name</td>
-            <td><input type="text" placeholder="Enter Last Name"></td>
-        </tr>
-
-        <tr>
-            <td>Email</td>
-            <td><input type="email" placeholder="Enter Email Address"></td>
-        </tr>
-
-        <tr>
-            <td>Password</td>
-            <td><input type="password"></td>
-        </tr>
-
-        <tr>
-            <td>Gender</td>
-            <td class="radio-group">
-                <label><input type="radio" name="gender"> Male</label>
-                <label><input type="radio" name="gender"> Female</label>
-                <label><input type="radio" name="gender"> Other</label>
-            </td>
-        </tr>
-
-        <tr>
-            <td>Age</td>
-            <td><input type="number"></td>
-        </tr>
-
-        <tr>
-            <td>Preferences</td>
-            <td class="checkbox-group">
-                <label><input type="checkbox"> Acrylic Painting</label>
-                <label><input type="checkbox"> Oil Painting</label>
-                <label><input type="checkbox"> Water Color Painting</label>
-            </td>
-        </tr>
-
-        <tr>
-            <td>Occupation</td>
-            <td>
-                <select>
-                    <option>Student</option>
-                    <option>Teacher</option>
-                    <option>Employee</option>
-                    <option>Other</option>
-                </select>
-            </td>
-        </tr>
-
-        <tr>
-            <td>Bio</td>
-            <td>
-                <textarea placeholder="Share few lines about yourself..."></textarea>
-            </td>
-        </tr>
-
-    </table>
-
-    <div class="buttons">
-        <button type="reset">RESET</button>
-        <button type="submit">SUBMIT</button>
-    </div>
-
-    </form>
-
+  <br>
+  <button onclick="openLetter()">Read My Love Letter 💌</button>
 </div>
+
+<div class="modal" id="letter">
+  <h3>My Love ❤️</h3>
+  <p>
+    From the moment you came into my life,
+    everything became brighter and more beautiful.
+    I cannot imagine a future without you.
+    Will you be mine forever?
+  </p>
+  <br>
+  <button onclick="closeLetter()">Close</button>
+</div>
+
+<audio autoplay loop>
+  <source src="your-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* Floating Hearts Generator */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+},400);
+
+/* Move NO button */
+function moveNo(){
+  const btn=document.querySelector(".no");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"vw";
+  btn.style.top=Math.random()*80+"vh";
+}
+
+/* YES Button */
+function sayYes(){
+  document.getElementById("ring").style.display="block";
+  alert("She said YES!!! ❤️💍🎉");
+}
+
+/* Love Letter */
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+}
+function closeLetter(){
+  document.getElementById("letter").style.display="none";
+}
+
+</script>
 
 </body>
 </html>
